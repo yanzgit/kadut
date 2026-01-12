@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fff9f5;
+            --accent-soft: #e2a1a1;
+            --text-main: #4a4a4a;
+            --paper-white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1.5s forwards ease-out;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter-card {
+            background: var(--paper-white);
+            padding: 40px 30px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            line-height: 1.8;
+            text-align: left;
+            border-top: 5px solid var(--accent-soft);
+        }
+
+        .letter-card::before {
+            content: '✿';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-color);
+            padding: 0 10px;
+            color: var(--accent-soft);
+            font-size: 24px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: var(--accent-soft);
+            text-align: center;
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .reveal {
+            animation: revealText 0.8s forwards ease-out;
+        }
+
+        @keyframes revealText {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .decoration {
+            font-size: 12px;
+            color: var(--accent-soft);
+            letter-spacing: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+        <div class="letter-card">
+            <h1>Kejujuran & Tanggung Jawab</h1>
+            
+            <div class="content" id="letter-content">
+                <p>Aku mau jujur dan bertanggung jawab, bukan minta maaf lagi.</p>
+                
+                <p>Selama 3 bulan ini, aku sadar aku berkali-kali melampaui batas: mengatur, menuduh, tidak percaya, dan memperpanjang masalah yang seharusnya bisa selesai. Itu bukan karena kamu, tapi karena aku tidak bisa mengelola diriku sendiri.</p>
+                
+                <p>Aku tahu kamu penyabar, dan justru karena itu aku seharusnya tidak menyentuh batas privasimu atau menjadikan kamu tempat pelampiasan emosiku. Aku juga sadar, walaupun kadang kamu memulai konflik, saat kamu mencoba menenangkan keadaan, akulah yang sering memperpanjangnya.</p>
+                
+                <p>Aku menyesal, bukan karena hubungan ini sampai di titik ini, tapi karena aku mengulang pola yang sama meski sudah berkali-kali menyadarinya. Itu sepenuhnya tanggung jawabku.</p>
+                
+                <p>Aku tidak akan menjelaskan semuanya, karena terlalu banyak dan berulang. Yang penting, aku akhirnya melihat dengan jelas arah dari semua ini dan kesalahanku di dalamnya.</p>
+                
+                <p>Aku menghargai kamu, dan justru karena itu aku berhenti menyakiti dengan cara yang sama.</p>
+            </div>
+
+            <div class="decoration">━━━━ ❀ ━━━━</div>
+        </div>
+        
+        <div class="footer">
+            Sent with sincerity.
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const paragraphs = document.querySelectorAll('.content p');
+            paragraphs.forEach((p, index) => {
+                setTimeout(() => {
+                    p.classList.add('reveal');
+                }, 500 * (index + 1)); 
+            });
+
+            const heartContainer = document.getElementById('hearts');
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.innerHTML = '🌸';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                heart.style.opacity = Math.random();
+                heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+                heart.style.transition = 'top 5s linear, opacity 5s';
+                
+                heartContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.style.top = '100vh';
+                    heart.style.opacity = '0';
+                }, 100);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }
+
+            setInterval(createHeart, 800);
+        });
+    </script>
+</body>
+</html>
